@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "createboxed:item/quartz_nugget_ore"
+  }
+}

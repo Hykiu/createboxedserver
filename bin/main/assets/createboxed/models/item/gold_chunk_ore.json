@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "createboxed:item/gold_chunk_ore"
+  }
+}
