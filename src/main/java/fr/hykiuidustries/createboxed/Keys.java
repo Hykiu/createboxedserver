@@ -1,16 +1,17 @@
 package fr.hykiuidustries.createboxed;
 
+import lombok.experimental.UtilityClass;
+
 /**
  * Single source of truth for the strings that must stay in sync with the language file
  * and with the serialized fields. Renaming a key or an NBT field only requires one edit here.
  */
+@UtilityClass
 public final class Keys {
-    private Keys() {
-    }
-
     /**
      * Translation keys present in {@code assets/createboxed/lang/en_us.json}.
      */
+    @UtilityClass
     public static final class Lang {
         public static final String ADMIN_INVITE_RECEIVED = "createboxed.admin.invite_received";
         public static final String ADMIN_INVITE_SENT = "createboxed.admin.invite_sent";
@@ -84,13 +85,12 @@ public final class Keys {
         public static final String TEAM_NOT_LEADER = "createboxed.team.not_leader";
         public static final String TEAM_PLAYER_NOT_FOUND = "createboxed.team.player_not_found";
         public static final String TEAM_RENAMED = "createboxed.team.renamed";
-        private Lang() {
-        }
     }
 
     /**
      * NBT field names used by the persistent SavedData records.
      */
+    @UtilityClass
     public static final class Nbt {
         public static final String ANCHORED = "anchored";
         public static final String ANCHOR_X = "anchorX";
@@ -116,7 +116,6 @@ public final class Keys {
         public static final String STATUS = "status";
         public static final String NEXT_CHUNK = "nextChunk";
         public static final String SPAWN_POINT = "spawnPoint";
-        private Nbt() {
-        }
+        public static final String UNLOCKED_SLOT = "unlockedSlot";
     }
 }

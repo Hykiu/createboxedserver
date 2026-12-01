@@ -1,6 +1,7 @@
 package fr.hykiuidustries.createboxed.modules;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import org.slf4j.Logger;
 
 import java.io.IOException;
@@ -27,6 +28,12 @@ public class ModuleLoader {
     public void register(Module module) {
         if (modules.putIfAbsent(module.id(), module) != null) {
             throw new IllegalStateException("Module en double : " + module.id());
+        }
+    }
+
+    public void registerPayload(PayloadRegistrar registrar) {
+        for (var module : enabled) {
+            module.registerPayload(registrar);
         }
     }
 

@@ -7,9 +7,10 @@ import java.util.Optional;
 public class ServiceRegistry {
     private final Map<Class<?>, Object> services = new HashMap<>();
 
-    public <T> void register(Class<T> type, T impl) {
-        if (services.putIfAbsent(type, impl) != null) {
-            throw new IllegalStateException("Already register service : " + type.getName());
+    public <T> void register(T impl) {
+        if (services.putIfAbsent(impl.getClass(), impl) != null) {
+            throw new IllegalStateException(
+                "Already register service : " + impl.getClass().getName());
         }
     }
 

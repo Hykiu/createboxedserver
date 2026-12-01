@@ -1,6 +1,7 @@
 package fr.hykiuidustries.createboxed;
 
 import com.mojang.logging.LogUtils;
+import fr.hykiuidustries.createboxed.barrier.BarrierModule;
 import fr.hykiuidustries.createboxed.modules.ModuleLoader;
 import fr.hykiuidustries.createboxed.modules.ServiceRegistry;
 import fr.hykiuidustries.createboxed.plot.PlotModule;
@@ -8,11 +9,13 @@ import fr.hykiuidustries.createboxed.team.TeamsModule;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.CreativeModeTab;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.slf4j.Logger;
 
@@ -32,6 +35,8 @@ public class CreateBoxed {
         Registries.CREATIVE_MODE_TAB,
         MOD_ID
     );
+
+    public static final String NETWORK_VERSION = "1";
     // Directly reference a slf4j logger
     private static final Logger LOGGER = LogUtils.getLogger();
     private final ModuleLoader loader;
@@ -48,6 +53,7 @@ public class CreateBoxed {
         this.loader = new ModuleLoader(services, LOGGER, baseFolder);
         loader.register(new PlotModule());
         loader.register(new TeamsModule());
+        loader.register(new BarrierModule());
 
         container.registerConfig(ModConfig.Type.COMMON, loader.buildConfig());
     }
@@ -56,7 +62,13 @@ public class CreateBoxed {
      * Configs are loaded before common setup, and Commands is built later during
      * WorldStem loading, so this is the earliest safe point to enable modules.
      */
+    @SubscribeEvent
     private void onCommonSetup(FMLCommonSetupEvent event) {
         loader.enableAll();
+    }
+
+    @SubscribeEvent
+    private void registerPayload(RegisterPayloadHandlersEvent event) {
+        loader.registerPayload(event.registrar(NETWORK_VERSION));
     }
 }

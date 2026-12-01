@@ -63,7 +63,7 @@ public final class PlotModule implements Module {
     public void enable(ModuleContext ctx) {
         this.context = ctx;
         manager = new PlotManager();
-        ctx.services().register(PlotManager.class, manager);
+        ctx.services().register(manager);
         events = new PlotEvents(manager);
         NeoForge.EVENT_BUS.register(events);
     }

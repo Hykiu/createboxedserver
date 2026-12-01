@@ -50,8 +50,7 @@ public final class PlotGameTests {
     /**
      * Fills one isolated chunk and verifies the resulting blocks, heightmaps and cleanup.
      */
-    @GameTest(template = "empty",
-        timeoutTicks = 200)
+    @GameTest(template = "empty", timeoutTicks = 200)
     public static void fillOneChunkTest(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         // A chunk far from the GameTest grid so the full fill cannot disturb other tests.
@@ -107,8 +106,7 @@ public final class PlotGameTests {
     /**
      * Clears a dirt-filled chunk back to air.
      */
-    @GameTest(template = "empty",
-        timeoutTicks = 200)
+    @GameTest(template = "empty", timeoutTicks = 200)
     public static void clearOneChunkTest(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         ChunkPos pos = new ChunkPos(220, 220);
@@ -147,8 +145,7 @@ public final class PlotGameTests {
     /**
      * Starts a plot via the command, checks the busy guard and waits for completion/teleport.
      */
-    @GameTest(template = "empty",
-        timeoutTicks = 20000)
+    @GameTest(template = "empty", timeoutTicks = 20000)
     public static void plotLifecycleTest(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         clearActiveWork(level);

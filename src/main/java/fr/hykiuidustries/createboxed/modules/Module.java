@@ -1,6 +1,7 @@
 package fr.hykiuidustries.createboxed.modules;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 import java.util.Set;
 
@@ -26,4 +27,6 @@ public interface Module {
     void enable(ModuleContext ctx);
 
     default void disable() {}
+
+    default void registerPayload(PayloadRegistrar registrar) {}
 }
