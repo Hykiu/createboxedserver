@@ -55,34 +55,32 @@ public class CreateBoxed {
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
 
-            event.accept(ModItems.BRASS_NUGGET_ORE);
-            event.accept(ModItems.DIAMOND_NUGGET_ORE);
-            event.accept(ModItems.EMERALD_NUGGET_ORE);
-            event.accept(ModItems.IRON_NUGGET_ORE);
-            event.accept(ModItems.GOLD_NUGGET_ORE);
-            event.accept(ModItems.COPPER_NUGGET_ORE);
-            event.accept(ModItems.ZINC_NUGGET_ORE);
-            event.accept(ModItems.LAPIS_NUGGET_ORE);
-            event.accept(ModItems.QUARTZ_NUGGET_ORE);
-            event.accept(ModItems.ROSE_GOLD_NUGGET_ORE);
+            event.accept(ModItems.GEODE);
 
-            event.accept(ModItems.BRASS_CHUNK_ORE);
-            event.accept(ModItems.DIAMOND_CHUNK_ORE);
-            event.accept(ModItems.EMERALD_CHUNK_ORE);
-            event.accept(ModItems.IRON_CHUNK_ORE);
-            event.accept(ModItems.GOLD_CHUNK_ORE);
-            event.accept(ModItems.COPPER_CHUNK_ORE);
-            event.accept(ModItems.ZINC_CHUNK_ORE);
-            event.accept(ModItems.LAPIS_CHUNK_ORE);
-            event.accept(ModItems.QUARTZ_CHUNK_ORE);
-            event.accept(ModItems.ROSE_GOLD_CHUNK_ORE);
+            event.accept(ModItems.RAW_BRASS_NUGGET_ORE);
+            event.accept(ModItems.RAW_DIAMOND_NUGGET_ORE);
+            event.accept(ModItems.RAW_EMERALD_NUGGET_ORE);
+            event.accept(ModItems.RAW_IRON_NUGGET_ORE);
+            event.accept(ModItems.RAW_GOLD_NUGGET_ORE);
+            event.accept(ModItems.RAW_COPPER_NUGGET_ORE);
+            event.accept(ModItems.RAW_ZINC_NUGGET_ORE);
+            event.accept(ModItems.RAW_LAPIS_NUGGET_ORE);
+            event.accept(ModItems.RAW_QUARTZ_NUGGET_ORE);
+            event.accept(ModItems.RAW_ROSE_GOLD_NUGGET_ORE);
+
+            event.accept(ModItems.RAW_BRASS_CHUNK_ORE);
+            event.accept(ModItems.RAW_DIAMOND_CHUNK_ORE);
+            event.accept(ModItems.RAW_EMERALD_CHUNK_ORE);
+            event.accept(ModItems.RAW_IRON_CHUNK_ORE);
+            event.accept(ModItems.RAW_GOLD_CHUNK_ORE);
+            event.accept(ModItems.RAW_COPPER_CHUNK_ORE);
+            event.accept(ModItems.RAW_ZINC_CHUNK_ORE);
+            event.accept(ModItems.RAW_LAPIS_CHUNK_ORE);
+            event.accept(ModItems.RAW_QUARTZ_CHUNK_ORE);
+            event.accept(ModItems.RAW_ROSE_GOLD_CHUNK_ORE);
         }
     }
 
-    /**
-     * Configs are loaded before common setup, and Commands is built later during
-     * WorldStem loading, so this is the earliest safe point to enable modules.
-     */
     private void onCommonSetup(FMLCommonSetupEvent event) {
         loader.enableAll();
     }
